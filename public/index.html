@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="%LANG_ISO_CODE%">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover" />
+    <title>%WEB_TITLE%</title>
+    <link rel="manifest" href="manifest.webmanifest" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-title" content="Imagine" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="color-scheme" content="dark" />
+    <style id="expo-reset">
+      html,
+      body {
+        height: 100%;
+        margin: 0;
+        background: #141318;
+        color: #f3f1ec;
+      }
+      body {
+        overflow: hidden;
+        overscroll-behavior: none;
+        -webkit-tap-highlight-color: transparent;
+        -webkit-text-size-adjust: 100%;
+      }
+      #root {
+        display: flex;
+        height: 100%;
+        flex: 1;
+      }
+      /* Hold-to-talk: no text selection or callout menu on long press. */
+      #root * {
+        -webkit-touch-callout: none;
+        -webkit-user-select: none;
+        user-select: none;
+      }
+      #root textarea,
+      #root input,
+      #root [data-selectable] {
+        -webkit-user-select: text;
+        user-select: text;
+      }
+      textarea:focus,
+      input:focus {
+        outline: none;
+      }
+      audio {
+        color-scheme: dark;
+      }
+    </style>
+  </head>
+  <body>
+    <noscript>Imagine needs JavaScript.</noscript>
+    <div id="root"></div>
+    <script>
+      // Not during development with the Expo dev server (port 8081).
+      if ('serviceWorker' in navigator && location.port !== '8081') {
+        window.addEventListener('load', function () {
+          navigator.serviceWorker.register('sw.js').catch(function (err) {
+            console.warn('Service worker registration failed', err);
+          });
+        });
+      }
+    </script>
+  </body>
+</html>

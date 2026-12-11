@@ -1,0 +1,36 @@
+{
+  "name": "imagine",
+  "version": "1.0.0",
+  "main": "index.ts",
+  "dependencies": {
+    "@expo-google-fonts/inter": "^0.4.3",
+    "@expo-google-fonts/space-grotesk": "^0.4.1",
+    "@expo/metro-runtime": "~58.0.19",
+    "expo": "~58.1.2",
+    "expo-font": "~58.0.12",
+    "expo-status-bar": "~58.0.6",
+    "idb": "^8.0.4",
+    "react": "19.3.0",
+    "react-dom": "19.3.0",
+    "react-native": "0.88.2",
+    "react-native-safe-area-context": "~5.11.1",
+    "react-native-svg": "15.16.0",
+    "react-native-web": "~0.21.4"
+  },
+  "devDependencies": {
+    "@types/react": "~19.3.0",
+    "fake-indexeddb": "^6.2.9",
+    "typescript": "~6.0.3",
+    "vitest": "^5.1.2",
+    "workbox-cli": "^7.4.1"
+  },
+  "scripts": {
+    "start": "expo start",
+    "web": "expo start --web",
+    "build:web": "EXPO_NO_TELEMETRY=1 expo export -p web && workbox generateSW workbox-config.cjs",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "serve": "node scripts/serve.mjs"
+  },
+  "private": true
+}

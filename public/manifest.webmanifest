@@ -1,0 +1,12 @@
+{
+  "name": "Imagine",
+  "short_name": "Imagine",
+  "description": "A memory for your thoughts.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#141318",
+  "theme_color": "#141318",
+  "icons": []
+}
