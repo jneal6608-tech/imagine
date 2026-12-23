@@ -1,0 +1,11 @@
+# Only needed if you deploy with the command line. The dashboard steps in INSTALL.md don't use this file.
+name = "imagine-push"
+main = "dist/imagine-push.js"
+compatibility_date = "2026-12-01"
+
+[triggers]
+crons = ["*/5 * * * *"]
+
+[[kv_namespaces]]
+binding = "IMAGINE"
+id = "REPLACE_WITH_YOUR_KV_NAMESPACE_ID"

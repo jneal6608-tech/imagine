@@ -1,8 +1,9 @@
 import { processGeocodeQueue } from './places';
 import { transcriber } from './transcriber';
+import { syncPushTimezone } from './push';
 
 /** Work that runs whenever the app is open: place names, transcripts and backups. */
-const tasks: (() => unknown)[] = [() => processGeocodeQueue(), () => transcriber.run()];
+const tasks: (() => unknown)[] = [() => processGeocodeQueue(), () => transcriber.run(), () => syncPushTimezone()];
 
 export function addBackgroundTask(fn: () => unknown): void {
   tasks.push(fn);

@@ -20,6 +20,7 @@
     "react-native-web": "~0.21.4"
   },
   "devDependencies": {
+    "@cloudflare/workers-types": "^5.20261217.1",
     "@types/react": "~19.3.0",
     "esbuild": "^0.28.2",
     "fake-indexeddb": "^6.2.9",

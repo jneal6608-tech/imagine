@@ -8,6 +8,7 @@ module.exports = {
   skipWaiting: true,
   clientsClaim: true,
   cleanupOutdatedCaches: true,
+  importScripts: ['push-sw.js'],
   sourcemap: false,
   // Expo puts bundled fonts under assets/node_modules; Workbox ignores node_modules unless told otherwise.
   // The speech runtime (40 MB) is cached by the Whisper worker itself the first time it runs.
