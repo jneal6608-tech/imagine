@@ -4,7 +4,9 @@ import { TYPE_LABEL, type Entry } from '../types';
 import { colors, fonts } from '../theme';
 import { formatDuration, formatStamp } from '../lib/time';
 import { MOTION_LABEL } from '../lib/motion';
-import { removeRoomTone } from '../data';
+import { removeRoomTone, requestRetranscribe } from '../data';
+import { transcriber } from '../web/transcriber';
+import { ModelStatus } from '../ui/ModelStatus';
 import { Icon } from '../ui/Icon';
 import { PillButton, SheetBar } from '../ui/kit';
 import { useEntry, useMediaUrl } from '../ui/hooks';
@@ -81,12 +83,27 @@ export function EntryBody({ entry }: { entry: Entry }) {
       {entry.transcriptStatus ? (
         <View style={styles.card}>
           <Text style={styles.cardLabel}>Transcript</Text>
-          {entry.transcriptStatus === 'done' ? (
+          {entry.transcript !== undefined ? (
             <Text selectable style={styles.transcript}>
               {entry.transcript}
             </Text>
+          ) : null}
+          {entry.transcriptStatus === 'pending' ? (
+            <>
+              <Text style={styles.meta}>Transcript pending</Text>
+              <ModelStatus />
+            </>
           ) : (
-            <Text style={styles.meta}>Transcript pending</Text>
+            <Pressable
+              accessibilityRole="button"
+              onPress={async () => {
+                await requestRetranscribe(entry.id);
+                void transcriber.run();
+              }}
+              style={styles.removeBtn}
+            >
+              <Text style={styles.removeText}>Re-transcribe</Text>
+            </Pressable>
           )}
         </View>
       ) : null}

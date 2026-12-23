@@ -14,6 +14,7 @@ import { initStorage } from './src/data';
 import { mic } from './src/web/mic';
 import { location } from './src/web/location';
 import { processGeocodeQueue } from './src/web/places';
+import { transcriber } from './src/web/transcriber';
 import { TabBar, type Tab } from './src/ui/TabBar';
 import { ToastProvider, useToast } from './src/ui/Toast';
 import { useRoomToneOn } from './src/ui/hooks';
@@ -61,10 +62,13 @@ function Shell() {
   useEffect(() => {
     initStorage().then(({ recovered }) => {
       if (recovered > 0) toast(recovered === 1 ? 'Recovered an interrupted recording' : `Recovered ${recovered} interrupted recordings`);
-      void processGeocodeQueue();
+      online();
     });
     location.start();
-    const online = () => void processGeocodeQueue();
+    const online = () => {
+      void processGeocodeQueue();
+      void transcriber.run();
+    };
     window.addEventListener('online', online);
     const t = setInterval(online, 60_000);
     return () => {

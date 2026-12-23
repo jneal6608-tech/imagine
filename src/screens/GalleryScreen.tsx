@@ -5,6 +5,7 @@ import { colors, fonts } from '../theme';
 import { Chip, Heading } from '../ui/kit';
 import { useEntries } from '../ui/hooks';
 import { Tile } from '../ui/Tile';
+import { ModelStatus } from '../ui/ModelStatus';
 
 const GAP = 8;
 const PAD = 24;
@@ -47,9 +48,12 @@ export function GalleryScreen({ onOpen }: { onOpen: (id: string) => void }) {
           }
           ListFooterComponent={
             pendingTranscripts > 0 ? (
-              <Text style={styles.footer}>
-                {pendingTranscripts} transcript{pendingTranscripts === 1 ? '' : 's'} pending
-              </Text>
+              <View style={{ gap: 4, paddingTop: 16 }}>
+                <Text style={styles.footer}>
+                  {pendingTranscripts} transcript{pendingTranscripts === 1 ? '' : 's'} pending
+                </Text>
+                <ModelStatus center />
+              </View>
             ) : undefined
           }
         />
@@ -65,5 +69,5 @@ const styles = StyleSheet.create({
   chips: { gap: 8, paddingHorizontal: PAD },
   grid: { paddingHorizontal: PAD, gap: GAP, paddingBottom: 24 },
   empty: { fontFamily: fonts.body, fontSize: 15, color: colors.muted, paddingTop: 24 },
-  footer: { fontFamily: fonts.body, fontSize: 12, color: colors.muted, textAlign: 'center', paddingTop: 16 },
+  footer: { fontFamily: fonts.body, fontSize: 12, color: colors.muted, textAlign: 'center' },
 });

@@ -152,3 +152,8 @@ export async function startRecording(
   active.set(session, () => (onInterrupt ? onInterrupt(session) : void session.finish()));
   return session;
 }
+
+/** True while a voice or video recording is in progress (transcription waits so recording stays smooth). */
+export function isRecording(): boolean {
+  return active.size > 0;
+}
