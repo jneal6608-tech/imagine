@@ -10,6 +10,7 @@ import { startRecording, type RecordingSession } from '../web/recorder';
 import { afterSave } from '../web/afterSave';
 import { SheetBar } from '../ui/kit';
 import { useToast } from '../ui/Toast';
+import { useCaptureTarget } from '../ui/captureTarget';
 import { mediaStyle } from './PhotoSheet';
 
 /** Records 720p video with sound. Locking the screen or switching apps saves what was recorded. */
@@ -23,6 +24,9 @@ export function VideoSheet({ onClose }: { onClose: () => void }) {
   const [busy, setBusy] = useState(false);
   const [elapsed, setElapsed] = useState(0);
   const toast = useToast();
+  const target = useCaptureTarget();
+  const targetRef = useRef(target);
+  targetRef.current = target;
 
   useEffect(() => {
     let alive = true;
@@ -66,6 +70,7 @@ export function VideoSheet({ onClose }: { onClose: () => void }) {
       const entry = await s.finish(poster ? { thumb: poster.blob, thumbMeta: { width: poster.width, height: poster.height } } : undefined);
       afterSave(entry);
       toast(entry ? 'Saved' : 'Nothing was recorded');
+      if (entry) targetRef.current(entry);
     } catch (err) {
       console.error(err);
       toast('Could not save the video');

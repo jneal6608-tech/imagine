@@ -9,6 +9,7 @@ import { location } from '../web/location';
 import { afterSave } from '../web/afterSave';
 import { PillButton, SheetBar } from '../ui/kit';
 import { useToast } from '../ui/Toast';
+import { useCaptureTarget } from '../ui/captureTarget';
 
 export function PhotoSheet({ onClose }: { onClose: () => void }) {
   const videoRef = useRef<HTMLVideoElement | null>(null);
@@ -17,6 +18,7 @@ export function PhotoSheet({ onClose }: { onClose: () => void }) {
   const [shot, setShot] = useState<{ blob: Blob; url: string; width: number; height: number } | null>(null);
   const [saving, setSaving] = useState(false);
   const toast = useToast();
+  const target = useCaptureTarget();
 
   useEffect(() => {
     let alive = true;
@@ -71,6 +73,7 @@ export function PhotoSheet({ onClose }: { onClose: () => void }) {
       afterSave(entry);
       toast('Saved');
       onClose();
+      target(entry);
     } catch (err) {
       console.error(err);
       toast('Could not save the photo');

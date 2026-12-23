@@ -19,11 +19,12 @@ interface Props {
   onAction: (a: CaptureAction) => void;
   /** Answer screen reuses this layout with its own heading and extras. */
   heading?: string;
-  top?: React.ReactNode;
+  headerLeft?: React.ReactNode;
+  saveAsLabel?: string;
   bottom?: React.ReactNode;
 }
 
-export function CaptureHeader() {
+export function CaptureHeader({ left }: { left?: React.ReactNode }) {
   const now = useNow(10_000);
   useService(location);
   const [place, setPlace] = useState<string | null>(null);
@@ -42,7 +43,7 @@ export function CaptureHeader() {
   const where = [motion ? MOTION_LABEL[motion] : null, here ? place : null].filter(Boolean).join(' · ');
   return (
     <View style={styles.header}>
-      <Text style={styles.brand}>Imagine</Text>
+      {left ?? <Text style={styles.brand}>Imagine</Text>}
       <View style={styles.headerRight}>
         <Text style={styles.headerText}>{formatNow(now)}</Text>
         {where ? (
@@ -67,14 +68,13 @@ export function BackupStatus() {
   );
 }
 
-export function CaptureScreen({ onAction, heading = "What's on your mind?", top, bottom }: Props) {
+export function CaptureScreen({ onAction, heading = "What's on your mind?", headerLeft, saveAsLabel = 'Or save it as', bottom }: Props) {
   const roomToneOn = useRoomToneOn();
   const toast = useToast();
 
   return (
     <View style={styles.root}>
-      {top}
-      <CaptureHeader />
+      <CaptureHeader left={headerLeft} />
       <View style={styles.center}>
         <Text accessibilityRole="header" style={styles.h1}>
           {heading}
@@ -96,7 +96,7 @@ export function CaptureScreen({ onAction, heading = "What's on your mind?", top,
           <PillButton label="Video" icon="video" onPress={() => onAction({ kind: 'video' })} />
         </View>
         <View style={styles.saveAs}>
-          <Text style={styles.saveAsLabel}>Or save it as</Text>
+          <Text style={styles.saveAsLabel}>{saveAsLabel}</Text>
           <View style={styles.rowTight}>
             <PillButton label="Idea" variant="outline" height={44} onPress={() => onAction({ kind: 'compose', type: 'idea' })} />
             <PillButton label="Question" variant="outline" height={44} onPress={() => onAction({ kind: 'compose', type: 'question' })} />

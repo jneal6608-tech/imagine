@@ -82,3 +82,34 @@ export function needsTranscript(e: Pick<Entry, 'type' | 'media'>): boolean {
   if (e.type === 'idea' || e.type === 'question' || e.type === 'feeling') return e.media.mime.startsWith('audio/');
   return false;
 }
+
+export interface ChainNote {
+  id: string;
+  /** Exactly as typed. */
+  text?: string;
+  /** A spoken note. */
+  media?: MediaRef;
+  createdAt: string;
+  createdAtMs: number;
+  /** The entries this note was written about. */
+  entryIds: string[];
+}
+
+/** An unnamed group of connected entries. At THREAD_SIZE entries it becomes a thread and asks for a name. */
+export interface Chain {
+  id: string;
+  /** In the order they were added. */
+  entryIds: string[];
+  /** Always the user's own words. Never suggested. */
+  name?: string;
+  notes: ChainNote[];
+  createdAt: string;
+  createdAtMs: number;
+  updatedAtMs: number;
+}
+
+export const THREAD_SIZE = 5;
+
+export function isThread(c: Chain): boolean {
+  return c.entryIds.length >= THREAD_SIZE;
+}

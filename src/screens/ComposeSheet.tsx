@@ -9,6 +9,7 @@ import { afterSave } from '../web/afterSave';
 import { HoldToTalk } from '../ui/HoldToTalk';
 import { PillButton, SheetBar } from '../ui/kit';
 import { useToast } from '../ui/Toast';
+import { useCaptureTarget } from '../ui/captureTarget';
 
 const PLACEHOLDER: Partial<Record<EntryType, string>> = {
   writing: 'Write it down.',
@@ -22,6 +23,7 @@ export function ComposeSheet({ type, onClose }: { type: EntryType; onClose: () =
   const [text, setText] = useState('');
   const [saving, setSaving] = useState(false);
   const toast = useToast();
+  const target = useCaptureTarget();
   const savedRef = useRef(false);
   const canSpeak = type === 'idea' || type === 'question' || type === 'feeling';
   const hasText = text.trim().length > 0;
@@ -42,6 +44,7 @@ export function ComposeSheet({ type, onClose }: { type: EntryType; onClose: () =
       afterSave(entry);
       toast('Saved');
       onClose();
+      target(entry);
     } catch (err) {
       console.error(err);
       toast('Could not save. Your words are still here.');

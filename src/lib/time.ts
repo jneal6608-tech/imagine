@@ -77,3 +77,11 @@ export function formatDuration(ms: number | undefined): string {
   const s = Math.round(ms / 1000);
   return `${Math.floor(s / 60)}:${pad(s % 60)}`;
 }
+
+const LONG_DAYS = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+
+/** "Thursday, Dec 10" */
+export function formatLongDay(ms = Date.now()): string {
+  const d = new Date(ms);
+  return `${LONG_DAYS[d.getDay()]}, ${MONTHS[d.getMonth()]} ${d.getDate()}`;
+}

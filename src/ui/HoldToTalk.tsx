@@ -8,6 +8,7 @@ import { startRecording, type RecordingSession } from '../web/recorder';
 import { location } from '../web/location';
 import { afterSave } from '../web/afterSave';
 import { Icon } from './Icon';
+import { useCaptureTarget } from './captureTarget';
 
 const MIN_HOLD_MS = 400;
 
@@ -25,6 +26,9 @@ interface Props {
 
 /** Press and hold to record; release to save. Interruptions save what was recorded so far. */
 export function HoldToTalk({ type, size, onSaved, onHint, onRecordingChange, accessibilityLabel, idleHint, gap = 20 }: Props) {
+  const target = useCaptureTarget();
+  const targetRef = useRef(target);
+  targetRef.current = target;
   const holding = useRef(false);
   const session = useRef<RecordingSession | null>(null);
   const starting = useRef<Promise<void> | null>(null);
@@ -51,7 +55,10 @@ export function HoldToTalk({ type, size, onSaved, onHint, onRecordingChange, acc
       }
       const entry = await s.finish();
       afterSave(entry);
-      if (entry) onSaved?.(entry);
+      if (entry) {
+        onSaved?.(entry);
+        targetRef.current(entry);
+      }
     } catch (err) {
       console.error(err);
       onHint?.('Could not save that recording');
