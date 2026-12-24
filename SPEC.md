@@ -156,6 +156,56 @@ Choices made while building, where the spec left room. Change any of these by te
 * **Hold-to-talk:** a press shorter than 0.4 seconds counts as an accidental tap. Nothing is saved and you see "Keep holding to record".
 * **Spoken idea, question or feeling:** the hold-to-talk button shows on those screens until you start typing, so one entry is either text or voice.
 * **Leaving mid-recording** (Cancel, switching tabs, locking the screen) always saves what was recorded.
-* **Pair tab:** shows a placeholder until phase 3.
-* **Transcription and backup queues start now.** Voice entries go into the transcription queue, and every entry goes into the backup queue, from phase 1 on. Phase 2 and phase 5 then work through everything captured before they existed. Until Drive is connected, the status line reads "N waiting".
+* **Transcription and backup queues start from the first capture.** Voice and video entries go into the transcription queue, and every entry goes into the backup queue, from the start. Until Drive is connected, the status line reads "N waiting".
 * **No delete button.** The spec didn't ask for one, so there isn't one yet.
+
+### Offline
+
+* **Everything except the network bits works offline.** The app itself (code, fonts, icons) is cached by a service worker on first visit, so it opens in airplane mode. Capture, the gallery, pairs, answers, chains and threads are all on the phone. Transcription works offline once the speech model has been downloaded (once, about 100 to 150 MB, on first use). Place names, Drive backup and notifications need a connection, and catch up on their own when you're back online.
+
+### Transcripts (phase 2)
+
+* **Model:** Whisper base.en, run on the phone through transformers.js in a background worker: on the GPU (WebGPU) when the phone has it, otherwise on the CPU (WebAssembly, 8-bit). The model comes from Hugging Face the first time it's needed and is then cached by the browser. The speech engine's own files are served with the app.
+* **The transcript is stored exactly as the model outputs it,** leading spaces and all, next to the untouched audio. "Re-transcribe" keeps the old transcript until the new one arrives.
+* **Transcription pauses** while you're recording and while the app is in the background, and only runs offline if the model is already cached.
+
+### Pairs, chains and threads (phase 3)
+
+* **Uniform pairs:** every valid pair (two entries of different types, not shown before) is equally likely. Implemented by picking the first entry weighted by how many partners it has, then a partner uniformly. Random numbers come from the browser's crypto generator.
+* **"Shown before"** means shown as a daily or surprise pair, in either order. Once every possible pair has been shown, nothing repeats: the Pair tab just says nothing is waiting.
+* **Chain days:** on 1 day in 5 (when at least one chain exists), today's slot shows a whole chain instead of a pair. Chains are picked uniformly.
+* **Times:** the daily pair appears at a random time between 9:00 and 22:00 local time, different each day; the surprise appears on a random day of each week (Monday to Sunday) at a random time between 9:00 and 22:00, and leaves at midnight. The times come from a random seed made on the phone, so the phone and the notification Worker agree without the phone being online.
+* **The daily pair** appears at its time and stays until the next day's replaces it, unless you answer, connect or let it go. Nothing piles up.
+* **Answer** works exactly like Capture (voice, writing, photo, video, idea, question, feeling); the answer and the pair become a new chain of three (or join today's chain on chain days). Room tone runs on the Answer screen too.
+* **Connect** links the pair without a new entry. Optionally you can name a new thread, add the pair to an existing chain or thread, and write or say what connects them. The note is kept exactly as typed or said.
+* **Membership:** an entry can be in more than one chain. The chain's own list is the full record, in the order things were added.
+* **Threads:** a chain becomes a thread at 5 entries. At that point Imagine asks you to name it ("Name this thread"), with no suggestions. You can say "Later"; it keeps asking from the Threads tab. Naming at Connect time is allowed for smaller chains too, as in the design.
+* **Untitled chains** are shown by their types in order, e.g. "Question → Photo → Voice". Nothing is ever named for you.
+* **Surprise pair buttons** follow the design: "Connect them" and "Let it go" (no Answer).
+
+### Notifications (phase 4)
+
+* **The Worker knows almost nothing:** the push address of your phone, the random schedule seed and your timezone. Notification text is fixed ("Today's pair is waiting." / "Two thoughts found their way back to you.") and never includes entries. The pair itself is picked on the phone.
+* **The Worker makes its own keys** the first time it runs and stores them in its KV store, so there is nothing secret to copy around.
+* **It checks every 5 minutes** and sends at the first check after the moment. A daily notification more than 3 hours late (e.g. if the Worker was paused) is skipped rather than sent at an odd time.
+* **Only your install** can register with your Worker: the first phone to subscribe gets a random token, and the Worker only accepts requests from the app's address.
+* **iPhone requirement:** notifications only work when Imagine is opened from the Home Screen (iOS 16.4 or later). Permission is only asked when you tap "Turn on pair notifications".
+* **Timezone changes** are sent to the Worker the next time the app opens online.
+
+### Google Drive backup (phase 5)
+
+* **Scope:** Imagine asks only for `drive.file`, which lets it see the files it made and nothing else in your Drive.
+* **Layout:** one folder, "Imagine Backup". Each entry is a JSON file (all its details, text and transcript) plus its original file(s), named like `2026-12-10 2243 voice 1a2b3c4d.m4a`. Chains and notes are in `chains.json`.
+* **Originals go up untouched,** byte for byte. Large files use Drive's resumable upload and continue where they stopped after the app is closed.
+* **Order:** media first, then the entry's JSON; the entry counts as backed up only once all of it is on Drive. A change made while uploading (a place name arriving, say) sends the entry again.
+* **Sign-in:** a plain Google redirect (no popups, no Google script), so it works in the Home Screen app. Google only gives web apps a token for about an hour, with no silent renewal, so after that backup pauses and the Capture screen shows "Tap to reconnect Drive". Nothing is lost while it waits.
+* **Encryption (optional):** a passphrase you choose, stretched with PBKDF2 (600,000 rounds), encrypts every file with AES-GCM before upload. The passphrase is never stored. Turning it on re-uploads everything encrypted (except videos already moved off the phone, whose originals stay as they were). Forgetting the passphrase means the backup can't be opened.
+* **Video offload:** when Imagine's storage on the phone passes 70% of what the browser allows, the oldest videos that are already on Drive and already transcribed are swapped for a 360p copy on the phone, until it's under 60%. The original on Drive is never changed; "Full quality" fetches it. A video that isn't fully uploaded is never offloaded.
+* **Restore** adds anything in the backup that isn't on the phone and never replaces what's there.
+* **Export everything** makes one zip (originals stored as-is, not recompressed) and hands it to the share sheet.
+* **Disconnect** stops backups and tells Google to forget the token. Your backup stays in your Drive.
+
+### Polish (phase 6)
+
+* **Icon:** the amber hold-to-talk circle with two dots joined by a line (a pair), on the app's dark background. Splash screens for current iPhone sizes use the same mark and the word "Imagine" in Space Grotesk. Both are generated by `scripts/make-icons.cjs`.
+* **Settings** (the gear next to "Imagine" on Capture) holds notifications, Drive, encryption, restore, export and storage info.

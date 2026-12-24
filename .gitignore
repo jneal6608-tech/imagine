@@ -40,3 +40,6 @@ yarn-error.*
 /ios
 /android
 .claude/settings.local.json
+
+# The pasteable Cloudflare Worker is committed on purpose (see INSTALL.md).
+!worker/dist/

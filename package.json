@@ -33,7 +33,7 @@
     "start": "expo start",
     "web": "expo start --web",
     "build:web": "EXPO_NO_TELEMETRY=1 expo export -p web && node scripts/build-worker.mjs && workbox generateSW workbox-config.cjs",
-    "typecheck": "tsc --noEmit",
+    "typecheck": "tsc --noEmit && tsc -p worker/tsconfig.json",
     "test": "vitest run",
     "serve": "node scripts/serve.mjs"
   },

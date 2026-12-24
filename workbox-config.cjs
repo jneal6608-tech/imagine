@@ -12,5 +12,6 @@ module.exports = {
   sourcemap: false,
   // Expo puts bundled fonts under assets/node_modules; Workbox ignores node_modules unless told otherwise.
   // The speech runtime (40 MB) is cached by the Whisper worker itself the first time it runs.
-  globIgnores: ['sw.js', 'workbox-*.js', 'whisper/ort/**'],
+  // Splash screens are read by iOS itself when adding to the Home Screen; no need to cache all twelve.
+  globIgnores: ['sw.js', 'workbox-*.js', 'whisper/ort/**', 'splash/**', 'icons/icon-1024.png'],
 };
