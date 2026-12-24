@@ -16,6 +16,7 @@ import { location } from './src/web/location';
 import { processGeocodeQueue } from './src/web/places';
 import { transcriber } from './src/web/transcriber';
 import { startBackgroundWork } from './src/web/background';
+import { consumeAuthRedirect } from './src/web/googleAuth';
 import { TabBar, type Tab } from './src/ui/TabBar';
 import { ToastProvider, useToast } from './src/ui/Toast';
 import { Icon } from './src/ui/Icon';
@@ -93,6 +94,10 @@ function Shell() {
   // Launch: persistent storage, recover interrupted recordings, start GPS and background work.
   useEffect(() => {
     location.start();
+    consumeAuthRedirect().then((r) => {
+      if (r === 'connected') toast('Google Drive connected');
+      else if (r === 'error') toast('Google sign-in did not finish. Try again from Settings.');
+    });
     initStorage().then(({ recovered }) => {
       if (recovered > 0) toast(recovered === 1 ? 'Recovered an interrupted recording' : `Recovered ${recovered} interrupted recordings`);
       startBackgroundWork();

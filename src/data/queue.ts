@@ -1,4 +1,5 @@
 import { getDB, type QueueItem } from './db';
+import { newId } from './ids';
 
 export type QueueName = 'geocodeQueue' | 'transcriptionQueue' | 'backupQueue';
 
@@ -10,7 +11,12 @@ export function backoffDelay(attempts: number): number {
 }
 
 export function newQueueItem(entryId: string, now = Date.now()): QueueItem {
-  return { entryId, enqueuedAt: now, attempts: 0, nextAttemptAt: now };
+  return { entryId, enqueuedAt: now, attempts: 0, nextAttemptAt: now, rev: newId() };
+}
+
+/** The same item, due now, with a new rev (so in-flight work knows to run again). */
+export function requeued(existing: QueueItem, now = Date.now()): QueueItem {
+  return { ...existing, nextAttemptAt: now, rev: newId() };
 }
 
 export async function enqueue(queue: QueueName, entryId: string, now = Date.now()): Promise<void> {
@@ -18,7 +24,7 @@ export async function enqueue(queue: QueueName, entryId: string, now = Date.now(
   const tx = db.transaction(queue, 'readwrite');
   const existing = await tx.store.get(entryId);
   // Re-enqueueing something already waiting makes it due now; it never creates a duplicate.
-  await tx.store.put(existing ? { ...existing, nextAttemptAt: now } : newQueueItem(entryId, now));
+  await tx.store.put(existing ? requeued(existing, now) : newQueueItem(entryId, now));
   await tx.done;
 }
 
@@ -55,4 +61,15 @@ export async function markFailed(queue: QueueName, entryId: string, error: unkno
 /** Remove an item. Only call this once its work is saved. */
 export async function complete(queue: QueueName, entryId: string): Promise<void> {
   await (await getDB()).delete(queue, entryId);
+}
+
+/** Remove an item only if nothing re-queued it since `rev` was read. Returns whether it was removed. */
+export async function completeIf(queue: QueueName, entryId: string, rev: string | undefined): Promise<boolean> {
+  const db = await getDB();
+  const tx = db.transaction(queue, 'readwrite');
+  const item = await tx.store.get(entryId);
+  const same = !!item && item.rev === rev;
+  if (same) await tx.store.delete(entryId);
+  await tx.done;
+  return same;
 }

@@ -13,6 +13,20 @@ export interface MediaRef {
   height?: number;
 }
 
+export type DriveRole = 'entry' | 'media' | 'thumb' | 'roomTone';
+
+export interface DriveFileRef {
+  fileId: string;
+  /** The local media id (or 'json') that was uploaded. */
+  localId: string;
+  encrypted?: boolean;
+}
+
+/** The file to play or show on this phone (the small copy if the original was moved to Drive). */
+export function playableMedia(e: { media?: MediaRef; offloaded?: boolean; mediaSmall?: MediaRef }): MediaRef | undefined {
+  return e.offloaded ? e.mediaSmall : e.media;
+}
+
 export interface GeoPoint {
   lat: number;
   lon: number;
@@ -50,6 +64,14 @@ export interface Entry {
 
   chainId?: string;
   backupStatus: 'pending' | 'uploaded';
+  /** Which Google Drive file holds each part, and which local file it was uploaded from. */
+  driveIds?: Partial<Record<DriveRole, DriveFileRef>>;
+  /**
+   * Set when an uploaded video's local file was swapped for a small 360p copy to free space.
+   * `media` still describes the untouched original, which lives on Drive; `mediaSmall` is the copy.
+   */
+  offloaded?: boolean;
+  mediaSmall?: MediaRef;
 
   /** Set when the entry was rebuilt from a recording the app was closed in the middle of. */
   recovered?: boolean;

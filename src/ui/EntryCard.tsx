@@ -1,5 +1,5 @@
 import { Pressable, StyleSheet, Text, View } from 'react-native';
-import { TYPE_LABEL, type Entry } from '../types';
+import { playableMedia, TYPE_LABEL, type Entry } from '../types';
 import { colors, fonts } from '../theme';
 import { formatClock, formatShortDate } from '../lib/time';
 import { MOTION_LABEL } from '../lib/motion';
@@ -21,7 +21,7 @@ export function entryLine(e: Entry, max = 60): string {
 
 /** An entry shown in full, as on the Pair screen. */
 export function EntryCard({ entry, onPress }: { entry: Entry; onPress?: () => void }) {
-  const mediaUrl = useMediaUrl(entry.type === 'photo' || entry.type === 'video' ? entry.media : undefined);
+  const mediaUrl = useMediaUrl(entry.type === 'photo' || entry.type === 'video' ? playableMedia(entry) : undefined);
   const posterUrl = useMediaUrl(entry.type === 'video' ? entry.thumb : undefined);
   const isAudio = !!entry.media && entry.media.mime.startsWith('audio/');
   const words = entry.text ?? (entry.transcriptStatus === 'done' ? entry.transcript : undefined);

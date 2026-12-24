@@ -19,6 +19,8 @@ export interface QueueItem {
   attempts: number;
   nextAttemptAt: number;
   lastError?: string;
+  /** Changes every time the item is (re)queued, so a finished job can tell if it went stale meanwhile. */
+  rev?: string;
 }
 
 interface ImagineDB extends DBSchema {

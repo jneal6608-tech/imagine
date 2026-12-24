@@ -12,6 +12,8 @@ import { Icon } from '../ui/Icon';
 import { PillButton } from '../ui/kit';
 import { useBackupWaiting, useNow, useRoomToneOn, useService } from '../ui/hooks';
 import { useToast } from '../ui/Toast';
+import { backupService } from '../web/backupService';
+import { startGoogleSignIn } from '../web/googleAuth';
 
 export type CaptureAction = { kind: 'compose'; type: EntryType } | { kind: 'photo' } | { kind: 'video' };
 
@@ -59,11 +61,22 @@ export function CaptureHeader({ left }: { left?: React.ReactNode }) {
 
 export function BackupStatus() {
   const waiting = useBackupWaiting();
+  useService(backupService);
   if (waiting === null) return null;
+  const s = backupService.state;
+  const text = waiting === 0 && s !== 'off' ? 'All backed up' : s === 'running' ? `Backing up · ${waiting} left` : `${waiting} waiting`;
+  if (s === 'needs-auth' && waiting > 0) {
+    return (
+      <Pressable accessibilityRole="button" onPress={() => void startGoogleSignIn()} style={[styles.statusRow, { minHeight: 44 }]}>
+        <Icon name="cloud" size={14} color={colors.accent} />
+        <Text style={[styles.statusText, { color: colors.accent }]}>{waiting} waiting · Tap to reconnect Drive</Text>
+      </Pressable>
+    );
+  }
   return (
     <View style={styles.statusRow}>
       <Icon name="cloud" size={14} color={colors.muted} />
-      <Text style={styles.statusText}>{waiting === 0 ? 'All backed up' : `${waiting} waiting`}</Text>
+      <Text style={styles.statusText}>{text}</Text>
     </View>
   );
 }

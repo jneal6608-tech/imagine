@@ -41,3 +41,6 @@ export function initStorage(): Promise<{ recovered: number; persisted: boolean }
 export * from './transcripts';
 export * from './chains';
 export * from './daily';
+export * from './backup';
+export * from './offload';
+export * from './restore';
