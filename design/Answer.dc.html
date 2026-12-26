@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Answer the pair</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#A9A6B0;text-decoration:none}a:hover{color:#F3F1EC}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; position: relative; background: #141318; color: #F3F1EC; font-family: Inter, system-ui, sans-serif; display: flex; flex-direction: column; padding: 28px 24px 0">
+  <div style="display: flex; justify-content: space-between; align-items: flex-start">
+    <a href="Pair.dc.html" style="font-size: 14px; display: flex; align-items: center; gap: 6px; min-height: 44px; margin-top: -10px">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"></path></svg>Back to the pair
+    </a>
+    <div style="display: flex; flex-direction: column; align-items: flex-end; gap: 3px; font-size: 13px; color: #A9A6B0">
+      <span>Thu, Dec 10 · 10:43 pm</span>
+      <span style="display: flex; align-items: center; gap: 4px"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.5-7-11.5a7 7 0 0 1 14 0C19 14.5 12 21 12 21z"></path><circle cx="12" cy="9.5" r="2.5"></circle></svg>Walking · Elm St</span>
+    </div>
+  </div>
+
+  <div style="flex-grow: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 20px; padding-bottom: 40px">
+    <h1 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-weight: 500; font-size: 26px; text-align: center; line-height: 1.25">Answer the pair</h1>
+    <button aria-label="Hold to record a voice note" style="width: 148px; height: 148px; border-radius: 50%; border: none; background: #F2B544; color: #1A1405; display: flex; align-items: center; justify-content: center; cursor: pointer; box-shadow: 0 0 0 14px rgba(242,181,68,0.12)">
+      <svg width="52" height="52" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"></rect><path d="M5 11a7 7 0 0 0 14 0"></path><path d="M12 18v3"></path></svg>
+    </button>
+    <div style="font-size: 14px; color: #A9A6B0">Hold to talk. Saved word for word.</div>
+    <button aria-pressed="true" style="min-height: 44px; padding: 0 14px; border-radius: 22px; border: 1px solid #2C2A33; background: #1E1D23; color: #D6D3DC; font: 500 13px Inter, sans-serif; display: flex; align-items: center; gap: 8px; cursor: pointer">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#F2B544" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 12h2M8 8v8M12 5v14M16 9v6M20 11v2"></path></svg>Room tone: on
+    </button>
+
+    <div style="display: flex; gap: 10px; margin-top: 12px">
+      <button style="height: 52px; padding: 0 16px; border-radius: 26px; border: 1px solid #2C2A33; background: #1E1D23; color: #F3F1EC; font: 500 15px Inter, sans-serif; display: flex; align-items: center; gap: 8px; cursor: pointer">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z"></path></svg>Write
+      </button>
+      <button style="height: 52px; padding: 0 16px; border-radius: 26px; border: 1px solid #2C2A33; background: #1E1D23; color: #F3F1EC; font: 500 15px Inter, sans-serif; display: flex; align-items: center; gap: 8px; cursor: pointer">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"></path><circle cx="12" cy="13" r="3.5"></circle></svg>Photo
+      </button>
+      <button style="height: 52px; padding: 0 16px; border-radius: 26px; border: 1px solid #2C2A33; background: #1E1D23; color: #F3F1EC; font: 500 15px Inter, sans-serif; display: flex; align-items: center; gap: 8px; cursor: pointer">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="13" height="12" rx="2"></rect><path d="M16 10l5-3v10l-5-3z"></path></svg>Video
+      </button>
+    </div>
+    <div style="display: flex; flex-direction: column; align-items: center; gap: 8px; margin-top: 4px">
+      <div style="font-size: 12px; color: #A9A6B0">Or answer with</div>
+      <div style="display: flex; gap: 8px">
+        <button style="min-height: 44px; padding: 0 16px; border-radius: 22px; border: 1px solid #2C2A33; background: transparent; color: #F3F1EC; font: 500 14px Inter, sans-serif; cursor: pointer">Idea</button>
+        <button style="min-height: 44px; padding: 0 16px; border-radius: 22px; border: 1px solid #2C2A33; background: transparent; color: #F3F1EC; font: 500 14px Inter, sans-serif; cursor: pointer">Question</button>
+        <button style="min-height: 44px; padding: 0 16px; border-radius: 22px; border: 1px solid #2C2A33; background: transparent; color: #F3F1EC; font: 500 14px Inter, sans-serif; cursor: pointer">Feeling</button>
+      </div>
+    </div>
+  </div>
+
+  <a href="Pair.dc.html" style="display: flex; flex-direction: column; gap: 8px; padding: 14px 16px; border-radius: 16px; background: #1E1D23; border: 1px solid #2C2A33; color: #F3F1EC; margin-bottom: 96px">
+    <span style="font-size: 12px; color: #A9A6B0">Answering</span>
+    <span style="font-size: 14px; line-height: 1.4"><span style="color: #A9A6B0">Voice · </span>"A song about the gas station at 3am…"</span>
+    <span style="font-size: 14px; line-height: 1.4"><span style="color: #A9A6B0">Photo · </span>"empty lots feel like stages after the show"</span>
+  </a>
+
+  <nav style="position: absolute; left: 0; right: 0; bottom: 0; height: 76px; border-top: 1px solid #2C2A33; background: #141318; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); align-items: center; text-align: center; font-size: 12px">
+    <a href="Main.dc.html">Capture</a>
+    <a href="Pair.dc.html" style="color: #F2B544; font-weight: 600">Pair</a>
+    <a href="Gallery.dc.html">Gallery</a>
+    <a href="Threads.dc.html">Threads</a>
+  </nav>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>
